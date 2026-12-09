@@ -1,0 +1,96 @@
+1          /* the script expands its cell counts to 800 rows; read them all */
+2          options obs=max;
+NOTE: Option OBS changed to MAX.
+3
+4          *IPOP missing 23jun22.sas;
+5          options center pagesize = 60 linesize = 100 nodate pageno = 1;
+NOTE: Option PAGESIZE changed to 60.
+NOTE: Option LINESIZE changed to 100.
+6          dm "log; clear; out; clear;";
+7
+8          %let b = 500; * # bootstrap samples;
+9
+10         *About 25% outcomes MCAR;
+11         data mcar;
+12         	input short p17 ptb n;
+13         	no17p = 1 - p17;
+14         	cards;
+27         ;
+NOTE: DATA WORK.MCAR
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set WORK.MCAR has 12 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+28         proc print data = mcar noobs;
+29         	var short no17p ptb n;
+30         	title2 "MCAR";
+31         data mcar;
+NOTE: PROC PRINT data=WORK.MCAR
+
+
+NOTE: There were 12 observations read from the data set WORK.MCAR.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32         	set mcar;
+33         	retain i 0;
+34         	do j = 1 to n;
+35         		if ptb = . then missing = 1;
+36         			else missing = 0;
+37         		i = i + 1;
+38         		output;
+39         	end;
+40         	drop j n;
+41         proc freq data = mcar;
+NOTE: DATA WORK.MCAR
+
+
+NOTE: There were 12 observations read from the data set WORK.MCAR.
+NOTE: The data set WORK.MCAR has 800 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42         	tables no17p * ptb / nocol;
+43         proc genmod data = mcar desc;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+44         	model ptb = no17p / d = b link = log;
+45         	estimate "lnRR" no17p 1 / exp;
+46         	ods select modelinfo estimates;
+47         	title2 "MCAR Observed Data Risk Ratio";
+48         run;
+NOTE: PROC GENMOD data=WORK.MCAR
+
+NOTE: Algorithm converged.
+49
+50         *MI;
+51         proc mi data = mcar seed = 3 nimpute = 50 out = mi;
+52         	class ptb;
+53         	fcs nbiter = 10 logistic(ptb = short no17p short*no17p);
+54         	var short no17p ptb;
+55         run; ods select none; run;
+NOTE: PROC MI data=WORK.MCAR
+
+NOTE: The data set WORK.MI has 40000 observations and 7 variables.
+56         proc genmod data = mi desc;
+57         	by _imputation_;
+58         	model ptb = no17p / d = b link = log covb;
+59         	ods output parameterestimates = parms parminfo = info covb = covb;
+60         run; ods select all; run;
+NOTE: PROC GENMOD data=WORK.MI
+
+NOTE: Algorithm converged.
+NOTE: PROC GENMOD: Emitting ODS OUTPUT datasets (3 destination(s))
+NOTE: Algorithm converged.
+NOTE: PROC GENMOD: Emitting ODS OUTPUT datasets (3 destination(s))
+61         proc mianalyze parms = parms covb = covb parminfo = info;
+62         	modeleffects Intercept no17p;
+63         	title2 "MCAR MI Risk Ratio";
+64         run;
+NOTE: PROC MIANALYZE Combining multiple imputation results
+
+65
+66

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_full_data_rr",
+  "source_file": "IPOP missing 23jun22.sas",
+  "source_blob_sha": "11ff4b8843dfe150a8c30e03236bd7c997d26c57",
+  "source_commit": "97476af1c9c99443223a5575d65ffabc7d852a1e",
+  "notes": "Full-data section (lines 7-41): expands cell counts, PROC FREQ, log-binomial PROC GENMOD risk ratio. Script lines unchanged; header lines 1-6 included."
+}

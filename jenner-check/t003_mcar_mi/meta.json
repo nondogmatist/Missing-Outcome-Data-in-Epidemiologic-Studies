@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_mcar_mi",
+  "source_file": "IPOP missing 23jun22.sas",
+  "source_blob_sha": "11ff4b8843dfe150a8c30e03236bd7c997d26c57",
+  "source_commit": "97476af1c9c99443223a5575d65ffabc7d852a1e",
+  "notes": "MCAR section through the multiple-imputation analysis (lines 42-81 and 164-180): PROC MI FCS, GENMOD by imputation, PROC MIANALYZE. Lines unchanged."
+}

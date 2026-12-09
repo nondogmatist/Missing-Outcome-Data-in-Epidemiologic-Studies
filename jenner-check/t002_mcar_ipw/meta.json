@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_mcar_ipw",
+  "source_file": "IPOP missing 23jun22.sas",
+  "source_blob_sha": "11ff4b8843dfe150a8c30e03236bd7c997d26c57",
+  "source_commit": "97476af1c9c99443223a5575d65ffabc7d852a1e",
+  "notes": "MCAR section through the IPW analysis (lines 42-81 and 136-163): observed-data RR, logistic response model, weighted GEE log-binomial RR. Lines unchanged."
+}

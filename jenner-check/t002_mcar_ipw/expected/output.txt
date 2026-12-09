@@ -1,0 +1,116 @@
+                                         The Jenner System                                         1
+                                                MCAR
+
+                                    short    no17p    ptb     n
+
+                                      0        1       0     150
+                                      0        1       1      11
+                                      0        1       .      54
+                                      0        0       0     157
+                                      0        0       1      10
+                                      0        0       .      55
+                                      1        1       0     124
+                                      1        1       1      16
+                                      1        1       .      46
+                                      1        0       0     116
+                                      1        0       1      17
+                                      1        0       .      44
+
+                                         The Jenner System                                         2
+                                                MCAR
+
+                                         The FREQ Procedure
+
+                                       Table of no17p by ptb
+
+                                no17p     ptb
+
+                                Frequency|
+                                Percent  |
+                                Row Pct  |       0|       1|  Total
+                                ---------+--------+--------+
+                                       0 |    273 |     27 |    300
+                                         |  45.42 |   4.49 |  49.92
+                                         |  91.00 |   9.00 |
+                                ---------+--------+--------+
+                                       1 |    274 |     27 |    301
+                                         |  45.59 |   4.49 |  50.08
+                                         |  91.03 |   8.97 |
+                                ---------+--------+--------+
+                                Total         547       54      601
+                                            91.01     8.99   100.00
+
+                                      Frequency Missing = 199
+
+                                         The Jenner System                                         3
+                                   MCAR Observed Data Risk Ratio
+
+
+                                        The GENMOD Procedure
+                                         Model Information      
+
+                                   Item                    Value
+                                   ------------------  ---------
+                                   Data Set            WORK.MCAR
+                                   Distribution         Binomial
+                                   Link Function             Log
+                                   Dependent Variable        ptb
+
+                                                          Contrast Estimate Results                                                          
+
+                          Mean Confidence Limits                                             L'Beta Confidence Limits
+Label      Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+---------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+lnRR              0.9967      0.5992      1.6579          -0.0033          0.2597      0.05      -0.5122       0.5056        0.00      0.9898
+Exp(lnRR)                                                  0.9967          0.2588      0.05       0.5992       1.6579                        
+                                         The Jenner System                                         4
+                                   MCAR Observed Data Risk Ratio
+
+                                        The MEANS Procedure
+
+          Variable      N            Mean         Std Dev         Minimum         Maximum
+          -------------------------------------------------------------------------------
+          s           800       0.7512500       0.4325590       0.0000000       1.0000000
+          weight      800       1.0000042       0.5757929       0.0000000       1.3354177
+          -------------------------------------------------------------------------------
+
+                                         The Jenner System                                         5
+                                   MCAR Observed Data Risk Ratio
+
+                                        The MEANS Procedure
+
+          Variable      N            Mean         Std Dev         Minimum         Maximum
+          -------------------------------------------------------------------------------
+          s           601       1.0000000       0.0000000       1.0000000       1.0000000
+          weight      601       1.3311204       0.0027135       1.3285763       1.3354177
+          -------------------------------------------------------------------------------
+
+                                         The Jenner System                                         6
+                                        MCAR IPW Risk Ratio
+
+
+                                        The GENMOD Procedure
+                                         Model Information      
+
+                                    Item                   Value
+                                    ------------------  --------
+                                    Data Set            WORK.IPW
+                                    Distribution        Binomial
+                                    Link Function            Log
+                                    Dependent Variable       ptb
+
+                                Analysis Of GEE Parameter Estimates                             
+                                Empirical Standard Error Estimates                              
+
+   Parameter            Estimate  Standard Error  Lower 95% CL  Upper 95% CL         Z  Pr > |Z|
+   ---------  --------  --------  --------------  ------------  ------------  --------  --------
+   Intercept             -2.4077          0.1836       -2.7676       -2.0479    -13.12    <.0001
+   no17p                 -0.0042          0.2597       -0.5131        0.5047     -0.02    0.9871
+
+                                                          Contrast Estimate Results                                                          
+
+                          Mean Confidence Limits                                             L'Beta Confidence Limits
+Label      Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+---------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+lnRR              0.9958      0.5986      1.6565          -0.0042          0.2597      0.05      -0.5131       0.5047        0.00      0.9871
+Exp(lnRR)                                                  0.9958          0.2586      0.05       0.5986       1.6565                        

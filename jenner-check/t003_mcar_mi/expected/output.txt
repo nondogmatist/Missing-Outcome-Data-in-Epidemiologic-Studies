@@ -1,0 +1,139 @@
+                                         The Jenner System                                         1
+                                                MCAR
+
+                                    short    no17p    ptb     n
+
+                                      0        1       0     150
+                                      0        1       1      11
+                                      0        1       .      54
+                                      0        0       0     157
+                                      0        0       1      10
+                                      0        0       .      55
+                                      1        1       0     124
+                                      1        1       1      16
+                                      1        1       .      46
+                                      1        0       0     116
+                                      1        0       1      17
+                                      1        0       .      44
+
+                                         The Jenner System                                         2
+                                                MCAR
+
+                                         The FREQ Procedure
+
+                                       Table of no17p by ptb
+
+                                no17p     ptb
+
+                                Frequency|
+                                Percent  |
+                                Row Pct  |       0|       1|  Total
+                                ---------+--------+--------+
+                                       0 |    273 |     27 |    300
+                                         |  45.42 |   4.49 |  49.92
+                                         |  91.00 |   9.00 |
+                                ---------+--------+--------+
+                                       1 |    274 |     27 |    301
+                                         |  45.59 |   4.49 |  50.08
+                                         |  91.03 |   8.97 |
+                                ---------+--------+--------+
+                                Total         547       54      601
+                                            91.01     8.99   100.00
+
+                                      Frequency Missing = 199
+
+                                         The Jenner System                                         3
+                                   MCAR Observed Data Risk Ratio
+
+
+                                        The GENMOD Procedure
+                                         Model Information      
+
+                                   Item                    Value
+                                   ------------------  ---------
+                                   Data Set            WORK.MCAR
+                                   Distribution         Binomial
+                                   Link Function             Log
+                                   Dependent Variable        ptb
+
+                                                          Contrast Estimate Results                                                          
+
+                          Mean Confidence Limits                                             L'Beta Confidence Limits
+Label      Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+---------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+lnRR              0.9967      0.5992      1.6579          -0.0033          0.2597      0.05      -0.5122       0.5056        0.00      0.9898
+Exp(lnRR)                                                  0.9967          0.2588      0.05       0.5992       1.6579                        
+                                         The Jenner System                                         4
+                                   MCAR Observed Data Risk Ratio
+
+
+                                          The MI Procedure
+
+
+                                         Model Information             
+
+                            Description                       Value    
+                            --------------------------------  ---------
+                            Data Set                          WORK.MCAR
+                            Method                            FCS      
+                            Number of Imputations             50       
+                            Number of Burn-in Iterations      10       
+                            Seed for random number generator  3        
+
+
+
+                                      FCS Model Specification        
+
+                               Method               Imputed Variables
+                               -------------------  -----------------
+                               Regression           short no17p      
+                               Logistic Regression  ptb              
+
+
+
+                                       Missing Data Patterns                               
+
+            Group  short     no17p     ptb           Freq   Percent  Mean short  Mean no17p
+         --------  --------  --------  --------  --------  --------  ----------  ----------
+                1  X         X         X              601     75.12    0.454243    0.500832
+                2  X         X         .              199     24.88    0.452261    0.502513
+
+
+
+                                              Variance Information (50 Imputations)                                               
+
+Variable   Between    Within     Total        DF  Relative Increase in Variance  Fraction Missing Information  Relative Efficiency
+--------  --------  --------  --------  --------  -----------------------------  ----------------------------  -------------------
+short     0.000000  0.000310  0.000310   797.007                       0.000000                      0.000000             1.000000
+no17p     0.000000  0.000313  0.000313   797.007                       0.000000                      0.000000             1.000000
+
+
+
+                                         Parameter Estimates (50 Imputations)                                          
+
+Variable      Mean  Std Error   95% LCL   95% UCL        DF   Minimum   Maximum       Mu0  t for H0: Mean=Mu0  Pr > |t|
+--------  --------  ---------  --------  --------  --------  --------  --------  --------  ------------------  --------
+short     0.453750   0.017613  0.419177  0.488323   797.007  0.453750  0.453750  0.000000               25.76    0.0000
+no17p     0.501250   0.017689  0.466528  0.535972   797.007  0.501250  0.501250  0.000000               28.34    0.0000
+
+
+                                         The Jenner System                                         5
+                                         MCAR MI Risk Ratio
+
+
+                                      The MIANALYZE Procedure
+
+                     Multiple Imputation Parameter Estimates
+
+Parameter                Estimate    Std Error 95% CI Lower 95% CI Upper         DF    t Value   Pr > |t|
+-------------------- ------------ ------------ ------------ ------------ ---------- ---------- ----------
+Intercept               -2.505318     0.340901    -3.669586    -1.341050       2.67      -7.35     0.0076
+NO17P                    0.010488     0.154300    -0.292004     0.312980    5205.82       0.07     0.9458
+
+                     Multiple Imputation Variance Information
+
+Parameter                 Between       Within        Total         DF Rel Increase Frac Missing    Rel Effic
+-------------------- ------------ ------------ ------------ ---------- ------------ ------------ ------------
+Intercept                0.047397     0.045119     0.116214       2.67     1.575715     0.748655     0.727628
+NO17P                    0.000220     0.023478     0.023808    5205.82     0.014055     0.014238     0.992931
+
