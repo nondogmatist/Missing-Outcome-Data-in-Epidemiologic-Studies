@@ -1,0 +1,79 @@
+                                         IPOP Missing Data                                         1
+                                             Full Data
+
+                                    short    no17p    ptb     n
+
+                                      0        1       0     209
+                                      0        1       1      13
+                                      0        0       0     200
+                                      0        0       1      15
+                                      1        1       0     154
+                                      1        1       1      23
+                                      1        0       0     165
+                                      1        0       1      21
+
+                                         IPOP Missing Data                                         2
+                                             Full Data
+
+                                         The FREQ Procedure
+
+                                      Table of short by no17p
+
+                                short     no17p
+
+                                Frequency|
+                                Percent  |
+                                Row Pct  |       0|       1|  Total
+                                ---------+--------+--------+
+                                       0 |    215 |    222 |    437
+                                         |  26.88 |  27.75 |  54.63
+                                         |  49.20 |  50.80 |
+                                ---------+--------+--------+
+                                       1 |    186 |    177 |    363
+                                         |  23.25 |  22.13 |  45.38
+                                         |  51.24 |  48.76 |
+                                ---------+--------+--------+
+                                Total         401      399      800
+                                            50.13    49.88   100.00
+
+
+                                       Table of no17p by ptb
+
+                                no17p     ptb
+
+                                Frequency|
+                                Percent  |
+                                Row Pct  |       0|       1|  Total
+                                ---------+--------+--------+
+                                       0 |    365 |     36 |    401
+                                         |  45.63 |   4.50 |  50.13
+                                         |  91.02 |   8.98 |
+                                ---------+--------+--------+
+                                       1 |    363 |     36 |    399
+                                         |  45.38 |   4.50 |  49.88
+                                         |  90.98 |   9.02 |
+                                ---------+--------+--------+
+                                Total         728       72      800
+                                            91.00     9.00   100.00
+
+                                         IPOP Missing Data                                         3
+                                        Full Data Risk Ratio
+
+
+                                        The GENMOD Procedure
+                                         Model Information      
+
+                                   Item                    Value
+                                   ------------------  ---------
+                                   Data Set            WORK.FULL
+                                   Distribution         Binomial
+                                   Link Function             Log
+                                   Dependent Variable        ptb
+
+                                                          Contrast Estimate Results                                                          
+
+                          Mean Confidence Limits                                             L'Beta Confidence Limits
+Label      Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+---------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+lnRR              1.0050      0.6468      1.5616           0.0050          0.2248      0.05      -0.4357       0.4457        0.00      0.9823
+Exp(lnRR)                                                  1.0050          0.2260      0.05       0.6468       1.5616                        

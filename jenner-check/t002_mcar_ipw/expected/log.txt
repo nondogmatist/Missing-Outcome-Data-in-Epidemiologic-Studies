@@ -1,0 +1,122 @@
+1          /* the script expands its cell counts to 800 rows; read them all */
+2          options obs=max;
+NOTE: Option OBS changed to MAX.
+3
+4          *IPOP missing 23jun22.sas;
+5          options center pagesize = 60 linesize = 100 nodate pageno = 1;
+NOTE: Option PAGESIZE changed to 60.
+NOTE: Option LINESIZE changed to 100.
+6          dm "log; clear; out; clear;";
+7
+8          %let b = 500; * # bootstrap samples;
+9
+10         *About 25% outcomes MCAR;
+11         data mcar;
+12         	input short p17 ptb n;
+13         	no17p = 1 - p17;
+14         	cards;
+27         ;
+NOTE: DATA WORK.MCAR
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set WORK.MCAR has 12 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+28         proc print data = mcar noobs;
+29         	var short no17p ptb n;
+30         	title2 "MCAR";
+31         data mcar;
+NOTE: PROC PRINT data=WORK.MCAR
+
+
+NOTE: There were 12 observations read from the data set WORK.MCAR.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32         	set mcar;
+33         	retain i 0;
+34         	do j = 1 to n;
+35         		if ptb = . then missing = 1;
+36         			else missing = 0;
+37         		i = i + 1;
+38         		output;
+39         	end;
+40         	drop j n;
+41         proc freq data = mcar;
+NOTE: DATA WORK.MCAR
+
+
+NOTE: There were 12 observations read from the data set WORK.MCAR.
+NOTE: The data set WORK.MCAR has 800 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42         	tables no17p * ptb / nocol;
+43         proc genmod data = mcar desc;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+44         	model ptb = no17p / d = b link = log;
+45         	estimate "lnRR" no17p 1 / exp;
+46         	ods select modelinfo estimates;
+47         	title2 "MCAR Observed Data Risk Ratio";
+48         run;
+NOTE: PROC GENMOD data=WORK.MCAR
+
+NOTE: Algorithm converged.
+49
+50         *IPW;
+51         data mcar;
+52         	set mcar;
+53         	if ptb = . then s = 0;
+54         		else s = 1;
+55         proc logistic data = mcar desc noprint;
+NOTE: DATA WORK.MCAR
+
+
+NOTE: There were 800 observations read from the data set WORK.MCAR.
+NOTE: The data set WORK.MCAR has 800 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+56         	model s = no17p short no17p * short;
+57         	output out = ipw p = pi;
+58         data ipw;
+NOTE: PROC LOGISTIC data=WORK.MCAR
+
+NOTE: The data set WORK.IPW has 800 observations and 9 variables.
+59         	set ipw;
+60         	if s then weight = 1 / pi;
+61         		else weight = 0;
+62         proc means data = ipw;
+NOTE: DATA WORK.IPW
+
+
+NOTE: There were 800 observations read from the data set WORK.IPW.
+NOTE: The data set WORK.IPW has 800 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+63         	var s weight;
+64         proc means data = ipw;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+65         	where s = 1;
+66         	var s weight; run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+67         proc genmod data = ipw desc;
+68         	where ptb > .;
+69         	class i;
+70         	model ptb = no17p / d = b link = log;
+71         	weight weight;
+72         	estimate "lnRR" no17p 1 / exp;
+73         	repeated subject = i / type = ind;
+74         	ods select modelinfo estimates geeemppest;
+75         	title2 "MCAR IPW Risk Ratio";
+76         run;
+NOTE: PROC GENMOD data=WORK.IPW
+
+NOTE: Algorithm converged.
+77

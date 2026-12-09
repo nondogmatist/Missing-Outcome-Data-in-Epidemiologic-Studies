@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_marn_observed",
+  "source_file": "IPOP missing 23jun22.sas",
+  "source_blob_sha": "11ff4b8843dfe150a8c30e03236bd7c997d26c57",
+  "source_commit": "97476af1c9c99443223a5575d65ffabc7d852a1e",
+  "notes": "MAR-negative section (lines 318-352): expanded counts, FREQ and observed-data log-binomial GENMOD. Lines unchanged."
+}

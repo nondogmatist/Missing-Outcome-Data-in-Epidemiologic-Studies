@@ -1,0 +1,67 @@
+1          /* the script expands its cell counts to 800 rows; read them all */
+2          options obs=max;
+NOTE: Option OBS changed to MAX.
+3
+4          *IPOP missing 23jun22.sas;
+5          options center pagesize = 60 linesize = 100 nodate pageno = 1;
+NOTE: Option PAGESIZE changed to 60.
+NOTE: Option LINESIZE changed to 100.
+6          dm "log; clear; out; clear;";
+7
+8          %let b = 500; * # bootstrap samples;
+9
+10         *IPOP full data;
+11         data full;
+12         	input short p17 ptb n;
+13         	no17p = 1 - p17;
+14         	cards;
+23         ;
+NOTE: DATA WORK.FULL
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set WORK.FULL has 8 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24         proc print data = full noobs;
+25         	var short no17p ptb n;
+26         	title1 "IPOP Missing Data";
+27         	title2 "Full Data";
+28         data full;
+NOTE: PROC PRINT data=WORK.FULL
+
+
+NOTE: There were 8 observations read from the data set WORK.FULL.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+29         	set full;
+30         	retain i 0;
+31         	do j = 1 to n;
+32         		i = i + 1;
+33         		output;
+34         	end;
+35         	drop j n;
+36         proc freq data = full;
+NOTE: DATA WORK.FULL
+
+
+NOTE: There were 8 observations read from the data set WORK.FULL.
+NOTE: The data set WORK.FULL has 800 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+37         	tables short * no17p no17p * ptb / nocol;
+38         proc genmod data = full desc;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+39         	model ptb = no17p / d = b link = log;
+40         	estimate "lnRR" no17p 1 / exp;
+41         	ods select modelinfo estimates;
+42         	title2 "Full Data Risk Ratio";
+43         run;
+NOTE: PROC GENMOD data=WORK.FULL
+
+NOTE: Algorithm converged.
+44
